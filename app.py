@@ -3,6 +3,8 @@ import pickle
 import pandas as pd
 import requests
 import time
+import os
+API_KEY = os.getenv("TMDB_API_KEY")
 
 # ---------------- PAGE CONFIG ----------------
 st.set_page_config(
@@ -51,9 +53,6 @@ footer {visibility: hidden;}
 movies_dict = pickle.load(open('movie_dict.pkl', 'rb'))
 movies = pd.DataFrame(movies_dict)
 recommendations = pickle.load(open('recommendations.pkl', 'rb'))
-
-
-API_KEY = "aea209e5d9d495493c8b30d9a8112587"  # 🔴 Replace this
 
 # ---------------- TMDB FUNCTIONS ----------------
 def fetch_movie_details(movie_id):
@@ -145,3 +144,4 @@ if st.button("✨ Recommend Movies"):
 # ---------------- FOOTER ----------------
 st.markdown("---")
 st.markdown("<div class='footer'>Built by JeelDhingani | ML Project</div>", unsafe_allow_html=True)
+
